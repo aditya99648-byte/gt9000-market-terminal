@@ -1,0 +1,100 @@
+/* ==========================================================================
+   GT-9000 · base.css
+   Reset, shell chrome (top bar, command bar, status bar, tape), CRT overlay,
+   toasts, and the accessibility floor: focus rings and reduced motion.
+   ========================================================================== */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--mono);
+  overflow:hidden; display:flex; flex-direction:column; height:100vh; height:100dvh;
+}
+:focus-visible{outline:1px solid var(--grn);outline-offset:1px}
+
+/* ---- CRT overlay -------------------------------------------------------- */
+#crt{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.45;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+body.no-crt #crt{display:none}
+
+/* ---- top bar ------------------------------------------------------------ */
+#topbar{
+  display:flex;align-items:center;gap:10px;padding:8px 14px;flex:0 0 auto;
+  background:linear-gradient(90deg,rgba(var(--glow),.06),rgba(0,0,0,0));
+  border-bottom:1px solid var(--line);
+  font-size:var(--fs-chrome);letter-spacing:var(--track);overflow-x:auto;
+  scrollbar-width:none;
+}
+#topbar::-webkit-scrollbar{display:none}
+.brand{color:var(--grn);font-weight:700;white-space:nowrap;
+  text-shadow:0 0 8px rgba(var(--glow),.55)}
+.brand .cur{display:inline-block;width:8px;height:13px;background:var(--grn);
+  vertical-align:-2px;margin-left:4px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#topbar .spacer{flex:1 0 8px}
+.tbtn{background:transparent;border:1px solid var(--line);color:var(--mut);
+  font:inherit;font-size:10px;padding:3px 10px;letter-spacing:.18em;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--grn);color:var(--grn)}
+.tbtn.on{color:var(--bg);background:var(--grn);border-color:var(--grn);font-weight:700;
+  box-shadow:0 0 10px rgba(var(--glow),.45)}
+#utcClock{color:var(--mut);white-space:nowrap}
+#utcClock b{color:var(--fg);font-weight:400}
+
+/* ---- command bar -------------------------------------------------------- */
+#cmdbar{flex:0 0 auto;display:none;padding:6px 14px;gap:8px;align-items:center;
+  border-bottom:1px solid var(--line);background:rgba(var(--glow),.04);font-size:12px}
+#cmdbar.open{display:flex}
+#cmdbar .pfx{color:var(--grn);white-space:nowrap}
+#cmdInput{flex:1;background:transparent;border:none;outline:none;color:var(--fg);
+  font:inherit;letter-spacing:.05em}
+#cmdGhost{color:var(--mut);white-space:nowrap;font-size:10px;letter-spacing:.1em}
+
+/* ---- board -------------------------------------------------------------- */
+#board{position:relative;flex:1 1 auto;overflow:auto;scrollbar-width:thin;
+  scrollbar-color:var(--line2) transparent;
+  background:radial-gradient(ellipse at 30% 20%,rgba(var(--glow),.045) 0%,var(--bg) 70%)}
+/* The grid lives on the pad, not the board, so it scrolls with the panels. */
+#canvasPad{background-image:
+    linear-gradient(rgba(var(--glow),.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(var(--glow),.035) 1px,transparent 1px);
+  background-size:var(--grid) var(--grid)}
+#board::-webkit-scrollbar{width:8px;height:8px}
+#board::-webkit-scrollbar-thumb{background:var(--line2)}
+/* Stretches to the furthest panel so the board has something to scroll. */
+#canvasPad{position:relative;pointer-events:none;width:100%;height:100%}
+
+/* ---- ticker tape -------------------------------------------------------- */
+#tape{flex:0 0 auto;overflow:hidden;white-space:nowrap;position:relative;
+  border-top:1px solid var(--line);background:rgba(0,0,0,.35);font-size:var(--fs-data);padding:4px 0}
+#tapeInner{display:inline-block;animation:tape 90s linear infinite}
+#tape:hover #tapeInner{animation-play-state:paused}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tp{margin:0 12px}
+.tp b{color:var(--ink);font-weight:400}
+.tp i{font-style:normal;font-weight:700}
+.tsep{color:var(--line)}
+.tgroup{display:inline-block}
+
+/* ---- status bar --------------------------------------------------------- */
+#statusbar{display:flex;justify-content:space-between;gap:12px;padding:5px 14px;flex:0 0 auto;
+  background:rgba(0,0,0,.35);border-top:1px solid var(--line);
+  font-size:10px;letter-spacing:var(--track);color:var(--mut)}
+#statusMsg{color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#statusRight{white-space:nowrap}
+#feedState{color:var(--grn)}
+
+/* ---- toasts ------------------------------------------------------------- */
+#toasts{position:fixed;right:14px;bottom:44px;z-index:10000;display:flex;
+  flex-direction:column;gap:6px;pointer-events:none;max-width:min(360px,80vw)}
+.toast{border:1px solid var(--grn);background:rgba(4,16,7,.95);color:var(--grn);
+  padding:8px 12px;font-size:var(--fs-data);letter-spacing:.1em;animation:toastin .2s ease-out}
+.toast.warn{border-color:var(--amber);color:var(--amber)}
+.toast.badge{border-color:var(--mag);color:var(--mag)}
+.toast.err{border-color:var(--red);color:var(--red)}
+@keyframes toastin{from{transform:translateX(30px);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important}
+  #tapeInner{animation:none}
+}

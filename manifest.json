@@ -1,0 +1,16 @@
+{
+  "name": "GT-9000 Global Market Terminal",
+  "short_name": "GT-9000",
+  "description": "Terminal-style drag-and-drop dashboard for global market monitoring.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#040604",
+  "theme_color": "#39ff6a",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,75 @@
+/* ==========================================================================
+   GT-9000 · panels.css
+   Panel chrome (header, body, resize handle, collapsed state) and the shared
+   data primitives panels render into: tables, heat tiles, clock rows.
+   ========================================================================== */
+
+.widget{position:absolute;display:flex;flex-direction:column;
+  min-width:230px;min-height:120px;border:1px solid var(--line);background:var(--panel);
+  box-shadow:0 0 0 1px #000,0 0 26px rgba(var(--glow),.05)}
+.widget.dragging{box-shadow:0 0 0 1px var(--grn),0 0 30px rgba(var(--glow),.22)}
+.widget.hidden{display:none}
+.widget.collapsed{height:auto!important;min-height:0}
+.widget.collapsed .wb,.widget.collapsed .rz{display:none}
+
+.wh{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:6px 10px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+  background:linear-gradient(90deg,rgba(var(--glow),.10),rgba(0,0,0,0));
+  border-bottom:1px solid var(--line);color:var(--grn);
+  font-size:var(--fs-chrome);letter-spacing:var(--track);white-space:nowrap;flex:0 0 auto}
+.widget.dragging .wh{cursor:grabbing}
+.wh .title{overflow:hidden;text-overflow:ellipsis}
+.wh .stats{color:var(--mut);font-size:10px;letter-spacing:.05em;margin-left:auto;
+  overflow:hidden;text-overflow:ellipsis}
+.wh .tools{display:flex;gap:2px;flex:0 0 auto}
+.wtool{background:none;border:1px solid transparent;color:var(--mut);font:inherit;
+  font-size:11px;line-height:1;padding:2px 5px;cursor:pointer}
+.wtool:hover{color:var(--grn);border-color:var(--line)}
+
+.wb{flex:1 1 auto;overflow:auto;padding:8px var(--pad);font-size:12px;
+  scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.wb::-webkit-scrollbar{width:6px;height:6px}
+.wb::-webkit-scrollbar-thumb{background:var(--line2)}
+.wb.lock{overflow:hidden;padding:0}
+
+.rz{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;touch-action:none;
+  background:linear-gradient(135deg,transparent 52%,var(--line2) 52%)}
+.rz:hover{background:linear-gradient(135deg,transparent 52%,var(--grn) 52%)}
+
+/* ---- value colouring ---------------------------------------------------- */
+.up{color:var(--grn)} .dn{color:var(--red)} .fl{color:var(--amber)}
+
+/* ---- data tables -------------------------------------------------------- */
+table{width:100%;border-collapse:collapse;font-size:var(--fs-data)}
+th{color:var(--mut);text-align:right;font-weight:400;font-size:var(--fs-micro);
+  letter-spacing:.15em;border-bottom:1px solid var(--line2);padding:2px 4px}
+th:first-child,td:first-child{text-align:left}
+td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+td:first-child{color:var(--ink)}
+tr.sel td{background:rgba(var(--glow),.10)}
+tr.pickable{cursor:crosshair}
+tr.pickable:hover td{background:rgba(var(--glow),.07)}
+
+.hgroup{margin:4px 0;font-size:10px;color:var(--mut);letter-spacing:.22em;
+  border-bottom:1px dashed var(--line2);padding-bottom:2px}
+.empty{color:var(--mut);font-size:var(--fs-data);padding:6px 2px;letter-spacing:.08em}
+
+/* ---- heat tiles --------------------------------------------------------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px;margin-bottom:8px}
+.tile{border:1px solid var(--rule);padding:4px 5px;display:flex;flex-direction:column;
+  line-height:1.3;cursor:crosshair}
+.tile:hover{border-color:var(--grn)}
+.tile b{font-size:var(--fs-data);color:var(--ink);font-weight:700}
+.tile span{font-size:var(--fs-data);font-weight:700}
+.tile i{font-style:normal;font-size:var(--fs-micro);color:var(--fg);opacity:.75}
+
+/* ---- session clocks ----------------------------------------------------- */
+.crow{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;
+  border-bottom:1px solid var(--rule);font-size:12px}
+.crow .ct{color:var(--ink);letter-spacing:.1em}
+.badge{font-size:var(--fs-micro);padding:1px 7px;letter-spacing:.18em;border:1px solid}
+.badge.open{color:var(--grn);border-color:var(--grn);background:rgba(var(--glow),.08);
+  box-shadow:0 0 8px rgba(var(--glow),.25)}
+.badge.closed{color:var(--mut);border-color:var(--line2)}
+
+canvas.chart{display:block;width:100%;height:100%}

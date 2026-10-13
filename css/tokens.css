@@ -1,0 +1,64 @@
+/* ==========================================================================
+   GT-9000 · tokens.css
+   Design tokens and phosphor palettes. Every colour in the terminal resolves
+   through one of these variables, so a theme swap repaints the whole board.
+   --glow is an "r,g,b" triplet used inside rgba() for CRT bloom.
+   ========================================================================== */
+
+:root{
+  /* structure */
+  --bg:#040604;
+  --panel:rgba(5,11,6,.94);
+  --line:#1c3a24;
+  --line2:#14301b;
+  --rule:#0b1a0f;
+
+  /* phosphor (green, default) */
+  --grn:#39ff6a;
+  --glow:57,255,106;
+  --fg:#9fe8b0;
+  --ink:#eafdec;
+  --mut:#3f7a4d;
+
+  /* signal */
+  --red:#ff4444;
+  --amber:#ffb000;
+  --cyan:#39d8ff;
+  --mag:#ff79c6;
+
+  /* geometry */
+  --gap:8px;
+  --pad:10px;
+  --grid:40px;
+  --rowh:22px;
+
+  /* type */
+  --mono:ui-monospace,"Cascadia Mono","JetBrains Mono","Courier New",Courier,monospace;
+  --fs-chrome:11px;
+  --fs-data:11px;
+  --fs-micro:9px;
+  --track:.14em;
+}
+
+body[data-theme="amber"]{
+  --grn:#ffb000; --glow:255,176,0; --fg:#f0d9a8; --ink:#fff2d4; --mut:#8a6a2f;
+  --line:#3a2c10; --line2:#2a2008; --rule:#1d1607; --cyan:#ffde59; --mag:#ff9d5c;
+}
+body[data-theme="cyan"]{
+  --grn:#39d8ff; --glow:57,216,255; --fg:#b8ecf7; --ink:#e6fbff; --mut:#2f7a8a;
+  --line:#10303a; --line2:#0c2430; --rule:#07181e; --amber:#ffe066; --mag:#7affd8;
+}
+body[data-theme="red"]{
+  --grn:#ff5555; --glow:255,85,85; --fg:#f0b8b8; --ink:#ffe6e6; --mut:#8a2f2f;
+  --line:#3a1010; --line2:#280c0c; --rule:#1d0808; --amber:#ff9d5c; --cyan:#ff8a8a;
+}
+body[data-theme="mono"]{
+  --grn:#e8e8e8; --glow:232,232,232; --fg:#c2c2c2; --ink:#ffffff; --mut:#6b6b6b;
+  --line:#2a2a2a; --line2:#1e1e1e; --rule:#141414; --bg:#050505;
+  --amber:#bdbdbd; --cyan:#d4d4d4; --mag:#9e9e9e;
+}
+body[data-theme="violet"]{
+  --grn:#b98cff; --glow:185,140,255; --fg:#dcc9ff; --ink:#f3ecff; --mut:#5d4a85;
+  --line:#2a1c42; --line2:#1d1430; --rule:#120c1f; --bg:#06040a;
+  --amber:#ffb86c; --cyan:#7af0ff; --mag:#ff79c6;
+}

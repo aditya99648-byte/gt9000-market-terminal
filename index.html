@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#39ff6a">
+<meta name="description" content="GT-9000 — an offline-first, terminal-style drag-and-drop dashboard for global market monitoring.">
+<title>GT-9000 // Global Market Terminal</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+
+<!-- Stylesheets load in cascade order: tokens define the variables the rest use -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+
+<body data-theme="green">
+<div id="crt" aria-hidden="true"></div>
+<!-- hello world i am aditya kumar singh -->
+
+<!-- ======================= TOP BAR ======================= -->
+<header id="topbar">
+  <span class="brand">GT-9000&nbsp;//&nbsp;Global Market Terminal<span class="cur" aria-hidden="true"></span></span>
+  <button class="tbtn on" id="btnDemo" type="button">Demo</button>
+  <button class="tbtn" id="btnLive" type="button">Live</button>
+  <button class="tbtn" id="btnCmd" type="button" title="Shortcut: ` or /">Command</button>
+  <button class="tbtn" id="btnTile" type="button" title="Re-tile the board">Tile</button>
+  <button class="tbtn" id="btnTheme" type="button" title="Shortcut: T">Theme</button>
+  <button class="tbtn on" id="btnCRT" type="button" title="Scanline overlay">Scanlines</button>
+  <button class="tbtn" id="btnSound" type="button">Sound off</button>
+  <button class="tbtn" id="btnHelp" type="button" title="Shortcut: ?">Help</button>
+  <span class="spacer"></span>
+  <span id="utcClock">UTC <b>--:--:--</b></span>
+</header>
+
+<!-- ======================= COMMAND PROMPT ======================= -->
+<div id="cmdbar">
+  <span class="pfx">operator&gt;</span>
+  <input id="cmdInput" type="text" autocomplete="off" spellcheck="false"
+         aria-label="Operator command" placeholder="type help — Enter runs, Tab completes, Esc closes">
+  <span id="cmdGhost"></span>
+</div>
+
+<!-- ======================= BOARD ======================= -->
+<main id="board">
+  <!-- Panels are absolutely positioned; the pad stretches so the board scrolls. -->
+  <div id="canvasPad" aria-hidden="true"></div>
+
+  <section class="widget" id="w-indices">
+    <div class="wh">
+      <span class="title">◈ Global indices</span>
+      <span class="stats" id="idxStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb" id="indicesBody"></div>
+    <div class="rz" title="Drag to resize"></div>
+  </section>
+
+  <section class="widget" id="w-heat">
+    <div class="wh">
+      <span class="title">◈ Sector heatmap</span>
+      <span class="stats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb" id="heatBody"></div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-clocks">
+    <div class="wh">
+      <span class="title">◈ Session clocks</span>
+      <span class="stats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb" id="clocksBody"></div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-chart">
+    <div class="wh">
+      <span class="title" id="chartTitle">◈ AAPL</span>
+      <span class="stats" id="chartStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="ctoolbar" id="chartTools"></div>
+    <div class="wb lock chart-wrap">
+      <canvas class="chart" id="chartCanvas"></canvas>
+      <div id="chartTip"></div>
+    </div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-movers">
+    <div class="wh">
+      <span class="title">◈ Movers</span>
+      <span class="stats" id="moversStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb" id="moversBody"></div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-metals">
+    <div class="wh">
+      <span class="title">◈ Metals</span>
+      <span class="stats" id="metStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb" id="metalsBody"></div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-fx">
+    <div class="wh">
+      <span class="title">◈ FX majors</span>
+      <span class="stats" id="fxStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb" id="fxBody"></div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-crypto">
+    <div class="wh">
+      <span class="title">◈ Crypto</span>
+      <span class="stats" id="cryStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb" id="cryBody"></div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-news">
+    <div class="wh">
+      <span class="title">◈ Wire</span>
+      <span class="stats" id="newsStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb" id="newsBody"></div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-watch">
+    <div class="wh">
+      <span class="title">◈ Watchlist</span>
+      <span class="stats" id="watchStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb">
+      <div class="aform-row">
+        <input class="ainput" id="watchInput" type="text" maxlength="10" placeholder="Symbol" aria-label="Symbol to watch">
+        <button class="abtn" id="watchAdd" type="button">Add</button>
+      </div>
+      <table id="watchBody"></table>
+    </div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-alerts">
+    <div class="wh">
+      <span class="title">◈ Price alerts</span>
+      <span class="stats" id="alertStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb">
+      <div class="aform-row">
+        <select class="aform" id="alSym" aria-label="Alert symbol"></select>
+        <select class="aform" id="alDir" aria-label="Alert direction">
+          <option value="above">above</option>
+          <option value="below">below</option>
+        </select>
+        <input class="ainput" id="alPx" type="number" step="any" placeholder="Level" aria-label="Alert level">
+        <button class="abtn" id="alAdd" type="button">Arm</button>
+      </div>
+      <div id="alertList"></div>
+    </div>
+    <div class="rz"></div>
+  </section>
+
+  <section class="widget" id="w-portfolio">
+    <div class="wh">
+      <span class="title">◈ Portfolio</span>
+      <span class="stats" id="pfStats"></span>
+      <span class="tools">
+        <button class="wtool" data-act="collapse" type="button" title="Collapse">–</button>
+        <button class="wtool" data-act="close" type="button" title="Hide">×</button>
+      </span>
+    </div>
+    <div class="wb">
+      <div class="aform-row">
+        <input class="ainput" id="pfSym" type="text" maxlength="10" placeholder="Symbol" aria-label="Holding symbol">
+        <input class="ainput" id="pfQty" type="number" step="any" placeholder="Qty" aria-label="Quantity">
+        <input class="ainput" id="pfPx" type="number" step="any" placeholder="Price" aria-label="Price, blank for market">
+        <button class="abtn" id="pfBuy" type="button">Buy</button>
+        <button class="abtn" id="pfSell" type="button">Sell</button>
+      </div>
+      <table id="pfBody"></table>
+      <div class="pf-total" id="pfTotal"></div>
+    </div>
+    <div class="rz"></div>
+  </section>
+</main>
+
+<!-- ======================= TAPE + STATUS ======================= -->
+<div id="tape" aria-hidden="true"><div id="tapeInner"></div></div>
+
+<footer id="statusbar">
+  <span id="statusMsg">Booting…</span>
+  <span id="statusRight">Feed: <b id="feedState">demo</b> · drag panels to rearrange · layout saves itself</span>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="help" role="dialog" aria-label="GT-9000 reference"></div>
+<input type="file" id="snapFile" accept="application/json" hidden>
+
+<!-- =======================================================================
+     Scripts load as classic (non-module) files in dependency order so the
+     terminal still runs when opened straight from disk over file://, where
+     ES module imports would be blocked by CORS.
+     ======================================================================= -->
+<script src="js/core/util.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/bus.js"></script>
+<script src="js/ui/notify.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/achievements.js"></script>
+<script src="js/core/panels.js"></script>
+
+<script src="js/data/universe.js"></script>
+<script src="js/data/engine.js"></script>
+
+<script src="js/ui/charts.js"></script>
+<script src="js/ui/theme.js"></script>
+<script src="js/ui/layout.js"></script>
+<script src="js/ui/tape.js"></script>
+<script src="js/ui/commands.js"></script>
+<script src="js/ui/help.js"></script>
+
+<script src="js/panels/indices.js"></script>
+<script src="js/panels/heatmap.js"></script>
+<script src="js/panels/quotes.js"></script>
+<script src="js/panels/chart.js"></script>
+<script src="js/panels/clocks.js"></script>
+<script src="js/panels/movers.js"></script>
+<script src="js/panels/news.js"></script>
+<script src="js/panels/watchlist.js"></script>
+<script src="js/panels/alerts.js"></script>
+<script src="js/panels/portfolio.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>
